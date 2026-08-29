@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Subs — arreglá la codificación de tus subtítulos</title>
+<meta name="description" content="Corregí acentos rotos en archivos .srt sin instalar nada. Todo el procesamiento pasa en tu navegador.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>💬</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+  <header class="hero">
+    <h1>Fix Subs</h1>
+    <p class="bajada">
+      ¿Tus subtítulos muestran <code>niÃ±os</code> en vez de <code>niños</code>?
+      Soltá el archivo acá y te digo qué tiene y cómo se arregla.
+    </p>
+    <p class="privacidad">
+      Todo pasa dentro de tu navegador. Los archivos no se suben a ningún servidor.
+    </p>
+  </header>
+
+  <div id="zona" class="zona" tabindex="0" role="button"
+       aria-label="Soltá o elegí tus archivos de subtítulos">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="icono">
+      <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <p class="zona-titulo">Arrastrá tus subtítulos acá</p>
+    <p class="zona-sub">o hacé clic para elegirlos &middot; .srt, .vtt, .ass, .sub</p>
+    <input id="input" type="file" multiple accept=".srt,.vtt,.ass,.ssa,.sub,.txt" hidden>
+  </div>
+
+  <section id="panel" class="panel" hidden>
+    <fieldset class="salida">
+      <legend>Formato de salida</legend>
+      <label>
+        <input type="radio" name="salida" value="utf8-bom" checked>
+        <span>
+          <strong>UTF-8 con BOM</strong>
+          <small>Lo que querés el 95% de las veces. VLC, MPV y los Smart TV modernos lo detectan solos.</small>
+        </span>
+      </label>
+      <label>
+        <input type="radio" name="salida" value="utf8">
+        <span>
+          <strong>UTF-8 sin BOM</strong>
+          <small>Para webs, editores y players que se marean con el BOM.</small>
+        </span>
+      </label>
+      <label>
+        <input type="radio" name="salida" value="cp1252">
+        <span>
+          <strong>Windows-1252</strong>
+          <small>Para reproductores viejos de TV o DVD que ignoran el BOM. Solo alfabeto latino.</small>
+        </span>
+      </label>
+    </fieldset>
+
+    <div id="resultados" class="resultados"></div>
+
+    <div class="pie-acciones">
+      <button id="descargar-todos" class="primario" hidden>Descargar todos</button>
+      <button id="limpiar" class="secundario">Limpiar</button>
+    </div>
+  </section>
+
+  <details class="ayuda">
+    <summary>Lo descargué y todavía se ve mal</summary>
+    <ol>
+      <li>
+        <strong>El subtítulo tiene que llamarse igual que el video.</strong> Si el video es
+        <code>Pelicula.mkv</code>, el archivo tiene que ser <code>Pelicula.srt</code> en la misma
+        carpeta. Si no, el reproductor no lo levanta solo y seguís viendo el viejo.
+      </li>
+      <li>
+        <strong>VLC puede tener la codificación fija.</strong> Andá a
+        <em>Herramientas → Preferencias → Subtítulos/OSD → Codificación de texto</em> y ponelo en
+        <em>UTF-8</em>. Algunas instalaciones vienen con <em>Windows-1252</em> forzado y eso pisa
+        cualquier detección automática.
+      </li>
+      <li>
+        <strong>Si es una TV, un Fire Stick o un reproductor de DVD</strong>, probá de nuevo con la
+        salida <em>Windows-1252</em>: esos aparatos suelen ignorar el BOM.
+      </li>
+    </ol>
+  </details>
+
+  <footer>
+    <p>Sin servidor, sin cuentas, sin subir nada. <a href="https://github.com/">Código en GitHub</a>.</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

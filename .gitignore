@@ -1,0 +1,10 @@
+# Los subtitulos de prueba son material con copyright: no van al repo.
+subs/
+*.srt
+*.vtt
+*.ass
+*.ssa
+*.sub
+
+__pycache__/
+*.pyc
